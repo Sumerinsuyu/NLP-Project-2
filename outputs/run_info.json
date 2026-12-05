@@ -1,0 +1,25 @@
+{
+  "ollama_version": "0.40.19",
+  "model": "llama3.1:8b-instruct-q4_K_M",
+  "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+  "quantization": "Q4_K_M",
+  "temperatures": [
+    0.1,
+    0.4,
+    0.7,
+    1.0,
+    1.2
+  ],
+  "generation": {
+    "seed": 42,
+    "num_ctx": 2048,
+    "num_predict": 512,
+    "top_p": 0.9,
+    "top_k": 40
+  },
+  "prompt": "Translate the following French text into English.\nOnly write the translation, nothing else.\n\n{text}\n",
+  "dataset": {
+    "number_of_sentences": 200,
+    "seed": 42
+  }
+}

@@ -1,0 +1,42 @@
+model: llama3.1:8b-instruct-q4_K_M
+temperatures: [0.1, 0.4, 0.7, 1.0, 1.2]
+
+# same for every temperature
+generation:
+  seed: 42
+  num_ctx: 2048
+  num_predict: 512
+  top_p: 0.9
+  top_k: 40
+
+dataset:
+  number_of_sentences: 200
+  seed: 42
+
+prompt: |
+  Translate the following French text into English.
+  Only write the translation, nothing else.
+
+  {text}
+
+metrics:
+  bleu:
+    enabled: true
+    result_key: bleu
+    multiply_by: 100
+    options: {max_order: 4, smooth: false}
+  meteor:
+    enabled: true
+    result_key: meteor
+    multiply_by: 100
+    options: {alpha: 0.9, beta: 3, gamma: 0.5}
+  chrf:
+    enabled: true
+    result_key: score
+    multiply_by: 1
+    options: {char_order: 6, word_order: 0, beta: 2}
+  bertscore:
+    enabled: true
+    result_key: f1
+    multiply_by: 100
+    options: {lang: en}
