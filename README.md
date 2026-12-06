@@ -36,6 +36,7 @@ because without it many single sentences get 0). Options:
 ```bash
 python 4_sentence_scores.py --temperature 0.1                   # only one temperature
 python 4_sentence_scores.py --temperature 1.0 --diff-bleu-chrf  # also show the sentence where BLEU and chrF disagree the most
+python 4_sentence_scores.py --temperature 0.1 --limit 5         # only the first 5 sentences, shown on screen
 ```
 
 `outputs/examples.csv` lists 5 sentences where chrF and BERTScore disagree, with
