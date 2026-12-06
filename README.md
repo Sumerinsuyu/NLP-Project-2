@@ -27,6 +27,15 @@ Ollama must be running (open the app or run `ollama serve`). Then run the script
 python 1_translate.py   # translates everything (slow), saves outputs/
 python 2_evaluate.py    # computes the scores, saves results/scores.csv
 python 3_plot.py        # saves results/temperature_plot.png
+python 4_sentence_scores.py   # scores each sentence, saves results/sentence_scores_<t>.csv
+```
+
+`4_sentence_scores.py` gives the score of every metric for each sentence (BLEU is smoothed,
+because without it many single sentences get 0). Options:
+
+```bash
+python 4_sentence_scores.py --temperature 0.1                   # only one temperature
+python 4_sentence_scores.py --temperature 1.0 --diff-bleu-chrf  # also show the sentence where BLEU and chrF disagree the most
 ```
 
 `outputs/examples.csv` lists 5 sentences where chrF and BERTScore disagree, with
